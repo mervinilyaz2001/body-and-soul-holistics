@@ -1,0 +1,13 @@
+{
+  "name": "body-and-soul-holistics",
+  "private": true,
+  "description": "Concept website for Body and Soul Holistics, Knockvicar, Co. Roscommon",
+  "scripts": {
+    "build": "esbuild src/scene.js --bundle --minify --format=iife --target=es2019 --legal-comments=eof --outfile=js/scene.js",
+    "preview": "node tools/build-preview.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
