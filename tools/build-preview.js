@@ -17,10 +17,10 @@ const swap = (from, to) => {
   html = html.replace(from, () => to);
 };
 html = html.replace(/<link rel="preload"[^>]+>\n/g, "");
-swap('<link rel="stylesheet" href="css/styles.css?v=3">', `<style>\n${css}\n</style>`);
-swap('<script src="js/config.js?v=3"></script>', `<script>\n${safe(read("js/config.js"))}\n</script>`);
-swap('<script src="js/main.js?v=3"></script>', `<script>\n${safe(read("js/main.js"))}\n</script>`);
-swap('<script src="js/scene.js?v=3" defer></script>', `<script>\n${safe(read("js/scene.js"))}\n</script>`);
+swap('<link rel="stylesheet" href="css/styles.css?v=4">', `<style>\n${css}\n</style>`);
+swap('<script src="js/config.js?v=4"></script>', `<script>\n${safe(read("js/config.js"))}\n</script>`);
+swap('<script src="js/main.js?v=4"></script>', `<script>\n${safe(read("js/main.js"))}\n</script>`);
+swap('<script src="js/scene.js?v=4" defer></script>', `<script>\n${safe(read("js/scene.js"))}\n</script>`);
 swap('<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">', `<link rel="icon" href="data:image/svg+xml;base64,${b64("assets/favicon.svg")}" type="image/svg+xml">`);
 swap('<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">\n', "");
 swap('src="assets/tracy-stenson.jpg"', `src="data:image/jpeg;base64,${b64("assets/tracy-stenson.jpg")}"`);

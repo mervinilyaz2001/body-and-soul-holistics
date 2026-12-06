@@ -720,6 +720,16 @@ html.has-cb { --cb: 34px; }
   .book-pick { grid-template-columns: 1fr; max-width: 480px; }
   .book-pick > .pick, .book-pick > .pick:nth-child(n+4) { grid-column: auto; }
   .treat-more, .insure, .tracy-grid { grid-template-columns: 1fr; }
+  /* Foot map on narrow screens: put the zone description right under the
+     foot, so tapping a zone shows its text without scrolling back up. */
+  .feet-grid { row-gap: 0; }
+  .feet-copy, .feet-art { display: contents; }
+  .feet-copy > * { order: 1; }
+  .feet-grid .feet-svg { order: 2; margin-top: 1.8rem; }
+  .feet-grid .zone-panel { order: 3; margin: .6rem 0 0; min-height: 0; }
+  .feet-grid .zone-buttons { order: 4; margin-top: 14px; }
+  .feet-copy > .btn { order: 5; justify-self: start; margin-top: 1.8rem; }
+  .feet-copy > .fine { order: 6; }
   .tracy-photo { max-width: 420px; }
   .faq .sec-head { position: static; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
