@@ -18,7 +18,6 @@ js/scene.js              the 3D scene, built from src/scene.js (three.js bundled
 src/scene.js             source of the 3D scene
 assets/                  fonts, favicon, Apple icon, share image
 tools/build-preview.js   bundles everything into one file: preview/body-and-soul-preview.html
-reference/               the reference reel lives in the "reference" release on GitHub
 ```
 
 The site runs as plain files: open `index.html` through any web server. Node is only needed to change the 3D scene or rebuild the one-file preview:
@@ -62,7 +61,9 @@ Everything respects "reduce motion": the story becomes a normal page and the 3D 
 
 ## Publishing
 
-GitHub Pages: Settings → Pages → Deploy from a branch → `main` and `/ (root)`. Pages on a private repository needs a paid GitHub plan; otherwise make the repo public or drag the folder into Netlify or Cloudflare Pages.
+The preview is served by GitHub Pages at https://mervinilyaz2001.github.io/body-and-soul-holistics/ (Settings → Pages → Deploy from a branch → `main`, `/ (root)`). Every push to `main` updates it within a minute or two. `.nojekyll` tells Pages to serve the files as they are.
+
+While the site lives there, `og:url` and `og:image` in `index.html` point to that address, so links shared by WhatsApp or email show the preview picture. When it moves to bodyandsoulholistics.ie, point them back at the domain.
 
 ## Credits
 

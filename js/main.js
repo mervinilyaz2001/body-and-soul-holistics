@@ -549,7 +549,7 @@
     preview.hidden = true;
     if (S.previewMode) {
       title = "That's how quick it is.";
-      text = "This is a concept preview, so nothing was sent. On the live site this message goes straight to " + (S.shortName || "the business") + " (" + CHANNELS[channel].label.replace("Send ", "").replace("on ", "by ") + "):";
+      text = "This is a preview, so nothing was sent. On the live site this message goes straight to " + (S.shortName || "the business") + " (" + CHANNELS[channel].label.replace("Send ", "").replace("on ", "by ") + "):";
       preview.textContent = msg;
       preview.hidden = false;
       return finish(title, text);
