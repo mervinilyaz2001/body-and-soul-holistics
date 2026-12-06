@@ -41,14 +41,16 @@
     mailto: S.email ? "mailto:" + S.email : "",
     maps: S.mapsUrl || "",
     facebook: S.facebook || "",
-    instagram: S.instagram || ""
+    instagram: S.instagram || "",
+    deposit: S.depositUrl || ""
   };
   var has = {
     phone: !!S.phoneIntl, whatsapp: !!S.whatsapp, email: !!S.email, facebook: !!S.facebook,
     instagram: !!S.instagram, therapist: !!S.therapistName, vouchers: !!S.vouchers,
-    reviews: !!(S.reviews && S.reviews.length), hours: !!(S.hours && Object.keys(S.hours).length)
+    reviews: !!(S.reviews && S.reviews.length), hours: !!(S.hours && Object.keys(S.hours).length),
+    noHours: !(S.hours && Object.keys(S.hours).length), deposit: !!S.deposit
   };
-  var binds = { phoneDisplay: S.phoneDisplay || "", email: S.email || "", therapistName: S.therapistName || "" };
+  var binds = { phoneDisplay: S.phoneDisplay || "", email: S.email || "", therapistName: S.therapistName || "", deposit: S.deposit || "" };
 
   $$("[data-requires]").forEach(function (n) { n.hidden = !has[n.getAttribute("data-requires")]; });
   $$("[data-bind]").forEach(function (n) { var v = binds[n.getAttribute("data-bind")]; if (v) n.textContent = v; });
@@ -442,7 +444,7 @@
       var meta = treatMeta(o);
       var lab = el("label", { class: "tchoice", "data-id": o.id }, [
         input,
-        el("span", { class: "tchoice-dot", "aria-hidden": "true", text: (o.side || "").charAt(0) }),
+        el("span", { class: "tchoice-dot", "aria-hidden": "true", text: o.dot || (o.side || "").charAt(0) }),
         el("span", { class: "tchoice-name", text: o.name }),
         el("span", { class: "tchoice-line", text: o.line || "" }),
         meta ? el("span", { class: "tchoice-meta", text: meta }) : el("span", { class: "tchoice-check", "aria-hidden": "true" })
